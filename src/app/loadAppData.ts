@@ -1,5 +1,5 @@
-// 起動時に manifest と都市データを読み込む。失敗しても例外は投げず、エラーの種類を返す
-import { BASEMAP_ASSET, CITIES_ASSET } from "../assets/logicalAssets";
+// 起動時に manifest と地名データを読み込む。失敗しても例外は投げず、エラーの種類を返す
+import { BASEMAP_ASSET, PLACES_ASSET } from "../assets/logicalAssets";
 import { type AssetManifest, fetchManifest, resolveAssetUrl } from "../assets/manifest";
 import { type City, parseCities } from "../data/city";
 
@@ -15,9 +15,9 @@ async function loadCities(
   manifest: AssetManifest,
   origin: string,
 ): Promise<City[]> {
-  const response = await fetchFn(resolveAssetUrl(manifest, CITIES_ASSET, origin));
+  const response = await fetchFn(resolveAssetUrl(manifest, PLACES_ASSET, origin));
   if (!response.ok) {
-    throw new Error(`都市データの取得に失敗しました（${response.status}）`);
+    throw new Error(`地名データの取得に失敗しました（${response.status}）`);
   }
   return parseCities(await response.json());
 }

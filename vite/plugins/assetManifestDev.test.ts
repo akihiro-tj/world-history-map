@@ -6,7 +6,7 @@ describe("devManifest", () => {
   it("論理名をそのままローカルパスに対応させる", () => {
     expect(devManifest()).toEqual({
       "data/basemap.pmtiles": "/data/basemap.pmtiles",
-      "data/cities.json": "/data/cities.json",
+      "data/places.json": "/data/places.json",
     });
   });
 });

@@ -4,7 +4,7 @@ import { loadAppData } from "./loadAppData";
 const ORIGIN = "https://example.com";
 const manifest = {
   "data/basemap.pmtiles": "/data/basemap.abc.pmtiles",
-  "data/cities.json": "/data/cities.def.json",
+  "data/places.json": "/data/places.def.json",
 };
 const cities = [
   {
@@ -29,11 +29,11 @@ function fakeFetch(routes: Record<string, () => Response>): typeof fetch {
 }
 
 describe("loadAppData", () => {
-  it("manifest と都市データを読めたらベースマップの URL と都市を返す", async () => {
+  it("manifest と地名データを読めたらベースマップの URL と都市を返す", async () => {
     const data = await loadAppData(
       fakeFetch({
         "/asset-manifest.json": () => Response.json(manifest),
-        "/data/cities.def.json": () => Response.json(cities),
+        "/data/places.def.json": () => Response.json(cities),
       }),
       ORIGIN,
     );
@@ -50,11 +50,11 @@ describe("loadAppData", () => {
     expect(data).toEqual({ basemapUrl: null, cities: null, basemapError: true, citiesError: true });
   });
 
-  it("都市データが 404 なら都市だけをエラーにする", async () => {
+  it("地名データが 404 なら都市だけをエラーにする", async () => {
     const data = await loadAppData(
       fakeFetch({
         "/asset-manifest.json": () => Response.json(manifest),
-        "/data/cities.def.json": () => new Response(null, { status: 404 }),
+        "/data/places.def.json": () => new Response(null, { status: 404 }),
       }),
       ORIGIN,
     );
@@ -64,11 +64,11 @@ describe("loadAppData", () => {
     expect(data.basemapError).toBe(false);
   });
 
-  it("都市データの形式が不正なら都市だけをエラーにする", async () => {
+  it("地名データの形式が不正なら都市だけをエラーにする", async () => {
     const data = await loadAppData(
       fakeFetch({
         "/asset-manifest.json": () => Response.json(manifest),
-        "/data/cities.def.json": () => Response.json([{ id: "x" }]),
+        "/data/places.def.json": () => Response.json([{ id: "x" }]),
       }),
       ORIGIN,
     );

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "samarkand",
+    "name": "サマルカンド",
+    "reading": "さまるかんど",
+    "type": "city",
+    "lon": 66.9597,
+    "lat": 39.6542
+  },
+  {
+    "id": "bukhara",
+    "name": "ブハラ",
+    "reading": "ぶはら",
+    "type": "city",
+    "lon": 64.4286,
+    "lat": 39.7747
+  },
+  {
+    "id": "dunhuang",
+    "name": "敦煌",
+    "reading": "とんこう",
+    "type": "city",
+    "lon": 94.662,
+    "lat": 40.1421
+  },
+  {
+    "id": "kucha",
+    "name": "クチャ（亀茲）",
+    "reading": "くちゃ きじ",
+    "type": "city",
+    "lon": 82.9333,
+    "lat": 41.7167
+  },
+  {
+    "id": "karakorum",
+    "name": "カラコルム",
+    "reading": "からこるむ",
+    "type": "city",
+    "lon": 102.8481,
+    "lat": 47.2086
+  },
+  {
+    "id": "dadu",
+    "name": "大都",
+    "reading": "だいと",
+    "type": "city",
+    "lon": 116.3833,
+    "lat": 39.9
+  },
+  {
+    "id": "tabriz",
+    "name": "タブリーズ",
+    "reading": "たぶりーず",
+    "type": "city",
+    "lon": 46.2919,
+    "lat": 38.08
+  },
+  {
+    "id": "zhoukoudian",
+    "name": "周口店",
+    "reading": "しゅうこうてん",
+    "type": "site",
+    "lon": 115.9239,
+    "lat": 39.6892
+  },
+  {
+    "id": "lascaux",
+    "name": "ラスコー",
+    "reading": "らすこー",
+    "type": "site",
+    "lon": 1.1761,
+    "lat": 45.0492
+  },
+  {
+    "id": "altamira",
+    "name": "アルタミラ",
+    "reading": "あるたみら",
+    "type": "site",
+    "lon": -4.1161,
+    "lat": 43.3825
+  },
+  {
+    "id": "jericho",
+    "name": "イェリコ",
+    "reading": "いぇりこ",
+    "type": "city",
+    "lon": 35.4439,
+    "lat": 31.8711
+  },
+  {
+    "id": "ur",
+    "name": "ウル",
+    "reading": "うる",
+    "type": "city",
+    "lon": 46.1031,
+    "lat": 30.9631
+  },
+  {
+    "id": "uruk",
+    "name": "ウルク",
+    "reading": "うるく",
+    "type": "city",
+    "lon": 45.6372,
+    "lat": 31.3242
+  },
+  {
+    "id": "lagash",
+    "name": "ラガシュ",
+    "reading": "らがしゅ",
+    "type": "city",
+    "lon": 46.4072,
+    "lat": 31.4114
+  },
+  {
+    "id": "babylon",
+    "name": "バビロン",
+    "reading": "ばびろん",
+    "type": "city",
+    "lon": 44.4214,
+    "lat": 32.5422
+  },
+  {
+    "id": "memphis",
+    "name": "メンフィス",
+    "reading": "めんふぃす",
+    "type": "city",
+    "lon": 31.2509,
+    "lat": 29.8447
+  },
+  {
+    "id": "giza",
+    "name": "ギザ",
+    "reading": "ぎざ",
+    "type": "site",
+    "lon": 31.1342,
+    "lat": 29.9792
+  },
+  {
+    "id": "thebes",
+    "name": "テーベ",
+    "reading": "てーべ",
+    "type": "city",
+    "lon": 32.6103,
+    "lat": 25.7206
+  },
+  {
+    "id": "amarna",
+    "name": "テル＝エル＝アマルナ",
+    "reading": "てるえるあまるな",
+    "type": "city",
+    "lon": 30.9056,
+    "lat": 27.6617
+  },
+  {
+    "id": "kadesh",
+    "name": "カデシュ",
+    "reading": "かでしゅ",
+    "type": "city",
+    "lon": 36.52,
+    "lat": 34.5576
+  },
+  {
+    "id": "damascus",
+    "name": "ダマスクス",
+    "reading": "だますくす",
+    "type": "city",
+    "lon": 36.3094,
+    "lat": 33.5131
+  },
+  {
+    "id": "sidon",
+    "name": "シドン",
+    "reading": "しどん",
+    "type": "city",
+    "lon": 35.3758,
+    "lat": 33.5606
+  },
+  {
+    "id": "tyre",
+    "name": "ティルス",
+    "reading": "てぃるす",
+    "type": "city",
+    "lon": 35.1961,
+    "lat": 33.2708
+  },
+  {
+    "id": "carthage",
+    "name": "カルタゴ",
+    "reading": "かるたご",
+    "type": "city",
+    "lon": 10.3233,
+    "lat": 36.8528
+  },
+  {
+    "id": "jerusalem",
+    "name": "イェルサレム",
+    "reading": "いぇるされむ",
+    "type": "city",
+    "lon": 35.2342,
+    "lat": 31.7767
+  },
+  {
+    "id": "knossos",
+    "name": "クノッソス",
+    "reading": "くのっそす",
+    "type": "city",
+    "lon": 25.1631,
+    "lat": 35.2981
+  },
+  {
+    "id": "mycenae",
+    "name": "ミケーネ",
+    "reading": "みけーね",
+    "type": "city",
+    "lon": 22.7561,
+    "lat": 37.7308
+  },
+  {
+    "id": "tiryns",
+    "name": "ティリンス",
+    "reading": "てぃりんす",
+    "type": "city",
+    "lon": 22.8,
+    "lat": 37.5994
+  },
+  {
+    "id": "pylos",
+    "name": "ピュロス",
+    "reading": "ぴゅろす",
+    "type": "city",
+    "lon": 21.695,
+    "lat": 37.0272
+  },
+  {
+    "id": "troy",
+    "name": "トロイア（トロヤ）",
+    "reading": "とろいあ とろや",
+    "type": "city",
+    "lon": 26.2389,
+    "lat": 39.9575
+  },
+  {
+    "id": "nineveh",
+    "name": "ニネヴェ",
+    "reading": "にねゔぇ",
+    "type": "city",
+    "lon": 43.1528,
+    "lat": 36.3594
+  },
+  {
+    "id": "meroe",
+    "name": "メロエ",
+    "reading": "めろえ",
+    "type": "city",
+    "lon": 33.7264,
+    "lat": 16.9333
+  }
+]

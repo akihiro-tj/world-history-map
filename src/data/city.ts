@@ -1,10 +1,11 @@
-// 都市データの型と、JSON を読み込むときの実行時検証
+// 地名データ（都市・遺跡）の型と、JSON を読み込むときの実行時検証
 
 export type City = {
   id: string;
   name: string;
   reading: string;
-  type: "city";
+  // city は当時の都市・集落（今は廃墟でもよい）、site は都市でない遺跡
+  type: "city" | "site";
   lon: number;
   lat: number;
 };
@@ -20,7 +21,7 @@ function inRange(value: unknown, min: number, max: number): value is number {
 
 function parseCity(item: unknown, index: number): City {
   const fail = (reason: string): never => {
-    throw new Error(`都市データ ${index + 1} 件目: ${reason}`);
+    throw new Error(`地名データ ${index + 1} 件目: ${reason}`);
   };
   if (typeof item !== "object" || item === null || Array.isArray(item)) {
     return fail("オブジェクトではありません");
@@ -36,7 +37,7 @@ function parseCity(item: unknown, index: number): City {
   if (typeof reading !== "string" || !READING_PATTERN.test(reading)) {
     return fail("reading はひらがな・長音符・半角空白だけで書きます");
   }
-  if (type !== "city") return fail("type は city だけです");
+  if (type !== "city" && type !== "site") return fail("type は city か site です");
   if (!inRange(lon, -180, 180)) return fail("lon が範囲外です");
   if (!inRange(lat, -90, 90)) return fail("lat が範囲外です");
   return { id, name, reading, type, lon, lat };
@@ -44,13 +45,13 @@ function parseCity(item: unknown, index: number): City {
 
 export function parseCities(value: unknown): City[] {
   if (!Array.isArray(value)) {
-    throw new Error("都市データは配列である必要があります");
+    throw new Error("地名データは配列である必要があります");
   }
   const ids = new Set<string>();
   return value.map((item, index) => {
     const city = parseCity(item, index);
     if (ids.has(city.id)) {
-      throw new Error(`都市データの id が重複しています: ${city.id}`);
+      throw new Error(`地名データの id が重複しています: ${city.id}`);
     }
     ids.add(city.id);
     return city;
