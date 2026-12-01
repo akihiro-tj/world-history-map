@@ -29,8 +29,8 @@ describe("resolveAssetUrl", () => {
   });
 
   it("論理名が無ければ例外にする", () => {
-    expect(() => resolveAssetUrl(manifest, "data/cities.json", "https://example.com")).toThrow(
-      "data/cities.json",
+    expect(() => resolveAssetUrl(manifest, "data/places.json", "https://example.com")).toThrow(
+      "data/places.json",
     );
   });
 });

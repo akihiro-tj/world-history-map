@@ -43,14 +43,15 @@ describe("parseCities", () => {
     expect(() => parseCities([{ ...valid, note: "x" }])).toThrow("note");
   });
 
-  it("type は city だけを許す", () => {
+  it("type は city と site を許し、それ以外を例外にする", () => {
+    expect(parseCities([{ ...valid, type: "site" }])).toHaveLength(1);
     expect(() => parseCities([{ ...valid, type: "river" }])).toThrow("type");
   });
 });
 
-describe("public/data/cities.json", () => {
+describe("public/data/places.json", () => {
   it("検証を通り、空でない", () => {
-    const cities = parseCities(JSON.parse(readFileSync("public/data/cities.json", "utf8")));
+    const cities = parseCities(JSON.parse(readFileSync("public/data/places.json", "utf8")));
     expect(cities.length).toBeGreaterThan(0);
   });
 });

@@ -17,7 +17,7 @@ check() {
   local manifest basemap cities status etag
   manifest="$(curl -fsS "$base/asset-manifest.json")" || fail "manifest が取得できません" || return 1
   basemap="$(jq -r '."data/basemap.pmtiles"' <<<"$manifest")"
-  cities="$(jq -r '."data/cities.json"' <<<"$manifest")"
+  cities="$(jq -r '."data/places.json"' <<<"$manifest")"
 
   curl -fsS -o /dev/null "$base/" || fail "トップページが取得できません" || return 1
 
@@ -30,7 +30,7 @@ check() {
   status="$(curl -sS -o /dev/null -w '%{http_code}' -r 999999999-1000000000 "$base$basemap")"
   [[ "$status" == 416 ]] || fail "範囲外の Range が 416 になりません: $status" || return 1
 
-  curl -fsS "$base$cities" | jq -e 'type == "array"' >/dev/null || fail "都市データが取得できません" || return 1
+  curl -fsS "$base$cities" | jq -e 'type == "array"' >/dev/null || fail "地名データが取得できません" || return 1
 }
 
 for ((i = 1; i <= attempts; i++)); do

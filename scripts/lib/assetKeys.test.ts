@@ -9,12 +9,12 @@ describe("hashedKey", () => {
 
   it("拡張子の直前に sha256 の先頭 12 桁を挟む", () => {
     expect(hashedKey("data/basemap.pmtiles", content)).toBe(`data/basemap.${hash12}.pmtiles`);
-    expect(hashedKey("data/cities.json", content)).toBe(`data/cities.${hash12}.json`);
+    expect(hashedKey("data/places.json", content)).toBe(`data/places.${hash12}.json`);
   });
 
   it("内容が変わればキーも変わる", () => {
     const other = new TextEncoder().encode("hello!");
-    expect(hashedKey("data/cities.json", other)).not.toBe(hashedKey("data/cities.json", content));
+    expect(hashedKey("data/places.json", other)).not.toBe(hashedKey("data/places.json", content));
   });
 
   it("拡張子の無いパスは例外にする", () => {
@@ -25,11 +25,11 @@ describe("hashedKey", () => {
 describe("contentTypeFor", () => {
   it("拡張子から Content-Type を決める", () => {
     expect(contentTypeFor("data/basemap.pmtiles")).toBe("application/vnd.pmtiles");
-    expect(contentTypeFor("data/cities.json")).toBe("application/json; charset=utf-8");
+    expect(contentTypeFor("data/places.json")).toBe("application/json; charset=utf-8");
   });
 
   it("知らない拡張子は例外にする", () => {
-    expect(() => contentTypeFor("data/cities.csv")).toThrow();
+    expect(() => contentTypeFor("data/places.csv")).toThrow();
   });
 });
 
